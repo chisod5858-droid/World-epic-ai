@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORLD EPIC AI — Image to Video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#070810;color:#fff}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#6d28d9,#db2777)}
+header h1{margin:0;font-size:30px;letter-spacing:1px}header p{opacity:.9;margin:6px 0 0}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.card{background:#12131f;border:1px solid #2a2c44;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;background:#0b0c16;border:1px solid #33365a;color:#fff;border-radius:10px;padding:12px}
+textarea{min-height:90px}button{width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;cursor:pointer;margin-top:14px}
+.preview{width:100%;height:220px;border:2px dashed #44476e;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0c16;text-align:center;color:#aaa}
+.preview img{width:100%;height:100%;object-fit:cover}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{display:inline-block;background:#22c55e;color:#000;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.note{color:#fbbf24;font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.grid div{background:#0b0c16;border:1px solid #2a2c44;border-radius:12px;padding:12px}footer{text-align:center;opacity:.6;padding:20px;font-size:13px}
+</style></head><body>
+<header><h1>🌍 WORLD EPIC AI</h1><p>Turn any image into an epic cinematic video</p><span class="badge">DEMO WEBSITE - Publishable Version</span></header>
+<div class="wrap">
+<div class="grid"><div><b>1. Upload Image</b><br>Start frame</div><div><b>2. Write Prompt</b><br>Describe motion</div><div><b>3. Generate</b><br>5s / 10s video</div></div>
+<div class="card"><h2 style="margin:0">Create Video</h2>
+<label>1. Upload your image</label><input type="file" id="img" accept="image/*"><div class="preview" id="prev">Your image will show here</div>
+<label>2. Motion prompt</label><textarea id="prompt" placeholder="Example: Cinematic slow push-in, epic light, hero stands, wind moves clothes, camera orbits...">Cinematic slow push-in, epic light, camera moves forward, subject moves naturally</textarea>
+<div class="row"><div><label>Duration</label><select id="dur"><option>5 seconds</option><option>10 seconds</option></select></div><div><label>Quality</label><select><option>720p - Fast</option><option>1080p - Epic</option></select></div></div>
+<label>Admin Passcode (demo)</label><input placeholder="Demo mode - no real passcode needed">
+<button onclick="gen()">✨ GENERATE EPIC VIDEO</button><p class="note" id="msg"></p><div class="preview" id="out" style="display:none"></div>
+</div>
+<div class="card"><h3 style="margin:0 0 8px">How it works</h3><p style="opacity:.85;line-height:1.6">This demo shows the design of WORLD EPIC AI. Real AI video generation needs a GPU server with the Wan 2.1 model. This publishable demo lets you show your brand, collect prompts, and share your website today while the full AI engine is set up later on a GPU computer.</p></div>
+</div><footer>WORLD EPIC AI © 2026 • Demo version for GitHub Pages</footer>
+<script>
+const img=document.getElementById('img'),prev=document.getElementById('prev');
+img.onchange=e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>prev.innerHTML='<img src="'+r.result+'">'; r.readAsDataURL(f);};
+function gen(){const p=document.getElementById('prompt').value; const d=document.getElementById('dur').value; const m=document.getElementById('msg'); const o=document.getElementById('out'); m.textContent='🎬 Demo: Creating your '+d+' video for: "'+p.slice(0,80)+'" ... In the full GPU version, your video will appear here.'; o.style.display='flex'; o.innerHTML='<div style="padding:20px">✨ DEMO PREVIEW<br><br>Your epic video will play here in the full version.<br>Prompt saved. Share this website to show WORLD EPIC AI.</div>';}
+</script></body></html>
